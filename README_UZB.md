@@ -159,7 +159,7 @@ Kompyuter quvonib shitirladi:
 
 > Bu va boshqa topshiriqlarda, agar boshqasi belgilanmagan bo‘lsa, fayl nomi `Makefile` bo‘lsin.
 
-***== Quest 3 qabul qilindi. src/main_executable_module modulini to‘g‘irlab chiqing, src/main_executable_module/main_executable_module.c moduli ishga tushsin va mutanosib ishlasin. Dasturni yig‘ish uchun Makefile ni yaratish va uni src/main_executablomdie_module* *katalogiga joylashtirish.  Makefile da standartli bosqichlarni ko‘zlab qo‘yish: clean, all, rebuild. Makefile ustida ishlaganda, С tilida dasturlar yaratishda qo’llaniladigan standartli yechimlardan foydalanish. Sozlangan fayl build,* *omborning ildiz papkasida joylashsin va nomi Quest_3* *bo‘lsin.* *Kompilyatsiya natijasini esa omborga yuklash kerak emas.==***
+***== Quest 3 qabul qilindi. src/main_executable_module modulini to‘g‘irlab chiqing, src/main_executable_module/main_executable_module.c moduli ishga tushsin va mutanosib ishlasin. Dasturni yig‘ish uchun Makefile ni yaratish va uni src/main_executable_module katalogiga joylashtirish.  Makefile da standart bosqichlarni belgilab qo‘yish: clean, all, rebuild. Makefile ustida ishlaganda, С tilida dasturlar yaratishda qo’llaniladigan standart yechimlardan foydalanish. Sozlangan fayl build, omborning ildiz papkasida joylashsin va nomi Quest_3 bo‘lsin. Kompilyatsiya natijasini esa omborga yuklash kerak emas. ==***
 
 ***LOADING…***
 
@@ -187,7 +187,7 @@ Kompyuter uchmoqchi:
 
     O‘tish uchun yoki tayyor bo‘lgach Enter ni bosing.
 
-***== Quest 4* *qabul qilindi. src/data_libs papkasiga parametrlangan ko‘psatrli makrotaʼriflar yordamida data_io_macro.h с ni qo’shish. Yozilgan kod har qanday massiv turlari bilan ishlashi kerak. main_executable_module.c yaxshilash, makros yordamida header-fayl io modulini ulashni sozlash imkoni bo‘lsin (standartli amalga oshirish data_io.h yoki data_io_macro.h). main_executable_module bilan data_io_macro.h ni yig’ish uchun, kerak bo‘lsa, all (data_io.h bilan ishlash uchun) bosqichini tahrirlab Makefile ga build_with_macro bosqichini qo’shish. Sozlangan fayl build papkasida, omborning ildizida joylashsin va nomi Quest_4 bo‘lisin. Kompilyatsiya natijasini esa omborga yuklash kerak emas. ==***
+***== Quest 4 qabul qilindi. src/data_libs papkasiga parametrlangan ko‘psatrli makrotaʼriflar yordamida data_io_macro.h ni qo’shish. Yozilgan kod har qanday massiv turlari bilan ishlashi kerak. main_executable_module.c yaxshilash, makros yordamida header-fayl io modulini ulashni sozlash imkoni bo‘lsin (standartli amalga oshirish data_io.h yoki data_io_macro.h). main_executable_module bilan data_io_macro.h ni yig’ish uchun, kerak bo‘lsa, all (data_io.h bilan ishlash uchun) bosqichini tahrirlab Makefile ga build_with_macro bosqichini qo’shish. Sozlangan fayl build papkasida, omborning ildizida joylashsin va nomi Quest_4 bo‘lisin. Kompilyatsiya natijasini esa omborga yuklash kerak emas. ==***
 
 ***LOADING...***
 
