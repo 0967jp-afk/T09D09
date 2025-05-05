@@ -100,7 +100,7 @@ Strangely enough, the computer took a long time to start up. You finally see the
 
     Restart the system when it's ready.
     
-***== Quest 1 received. Finalize the src/data_module module so src/data_module/data_module_entry.c is able to start and work correctly. Pay attention to the data_libs directory. Reuse the existing files and functions to the maximum, using the corresponding directives of the preprocessor. ==***
+***== Quest 1 received. Finalize the src/data_module module so src/data_module/data_module_entry.c is able to start and work correctly. Pay attention to the data_libs directory. Reuse the existing files and functions to the maximum, using the corresponding directives of the preprocessor. It is forbidden to make system calls using the system() function and other similar functions that can access the system kernel directly. This prohibition applies to all subsequent quests ==***
 
 ***LOADING…***
 
