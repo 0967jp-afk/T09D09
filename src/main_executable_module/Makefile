@@ -1,51 +1,68 @@
-# Makefile для main_executable_module
-# Цель: создание исполняемого файла Quest_3 в папке build
+# Makefile for Quest_3 and Quest_4 projects
 
-# Компилятор и флаги
+# Compiler and flags
 CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
-LIBS = -lm
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -O2
+CPPFLAGS = -I../data_libs -I../data_module -I../yet_another_decision_module
+LDFLAGS = -lm
 
-# Директории
+# Directories
 SRC_DIR = .
-DATA_LIBS_DIR = ../data_libs
-DATA_MODULE_DIR = ../data_module
-DECISION_MODULE_DIR = ../yet_another_decision_module
 BUILD_DIR = ../../build
 
-# Исходные файлы
-SOURCES = $(SRC_DIR)/main_executable_module.c \
-          $(DATA_LIBS_DIR)/data_io.c \
-          $(DATA_LIBS_DIR)/data_stat.c \
-          $(DATA_MODULE_DIR)/data_process.c \
-          $(DECISION_MODULE_DIR)/decision.c
+# Source files
+SRCS = $(SRC_DIR)/main_executable_module.c \
+       ../data_libs/data_io.c \
+       ../data_libs/data_stat.c \
+       ../data_module/data_process.c \
+       ../yet_another_decision_module/decision.c
 
-# Целевой файл
-TARGET = $(BUILD_DIR)/Quest_3
+# Default target - build with standard data_io.h
+all: $(BUILD_DIR)/Quest_3
 
-# Основная цель
-all: $(TARGET)
+# Target for macro version
+build_with_macro: $(BUILD_DIR)/Quest_4
 
-# Сборка исполняемого файла
-$(TARGET): $(SOURCES)
-	@mkdir -p $(BUILD_DIR)
-	$(CC) $(CFLAGS) -I$(DATA_LIBS_DIR) -I$(DATA_MODULE_DIR) -I$(DECISION_MODULE_DIR) -o $@ $(SOURCES) $(LIBS)
-	@echo "Сборка завершена: $(TARGET)"
+# Main target with standard IO
+$(BUILD_DIR)/Quest_3: $(SRCS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(SRCS) $(LDFLAGS)
+	@echo "Build completed: $(BUILD_DIR)/Quest_3 (standard IO)"
 
-# Очистка
+# Target with macro IO
+$(BUILD_DIR)/Quest_4: $(SRCS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -DUSE_MACRO_IO -o $@ $(SRCS) $(LDFLAGS)
+	@echo "Build completed: $(BUILD_DIR)/Quest_4 (macro IO)"
+
+# Create build directory
+$(BUILD_DIR):
+	@mkdir -p $@
+
+# Clean targets
 clean:
-	rm -f $(TARGET)
-	@echo "Файл $(TARGET) удален"
+	rm -f $(BUILD_DIR)/Quest_3 $(BUILD_DIR)/Quest_4
+	@echo "Clean completed"
 
-# Пересборка
+clean_quest3:
+	rm -f $(BUILD_DIR)/Quest_3
+
+clean_quest4:
+	rm -f $(BUILD_DIR)/Quest_4
+
+# Rebuild targets
 rebuild: clean all
 
-# Справка
-help:
-	@echo "Доступные цели:"
-	@echo "  all     - сборка проекта (по умолчанию)"
-	@echo "  clean   - удаление собранных файлов"
-	@echo "  rebuild - полная пересборка"
-	@echo "  help    - эта справка"
+rebuild_with_macro: clean build_with_macro
 
-.PHONY: all clean rebuild help
+# Help target
+help:
+	@echo "Available targets:"
+	@echo "  all                 - build Quest_3 with standard data_io.h"
+	@echo "  build_with_macro    - build Quest_4 with data_io_macro.h"
+	@echo "  clean               - remove all built files"
+	@echo "  clean_quest3        - remove Quest_3"
+	@echo "  clean_quest4        - remove Quest_4"
+	@echo "  rebuild             - clean and build Quest_3"
+	@echo "  rebuild_with_macro  - clean and build Quest_4"
+	@echo "  help                - show this help"
+
+.PHONY: all build_with_macro clean clean_quest3 clean_quest4 rebuild rebuild_with_macro help

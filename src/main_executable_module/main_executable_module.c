@@ -1,45 +1,74 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "../data_libs/data_io.h"
+
+
+
+#ifdef USE_MACRO_IO
+    #include "../data_libs/data_io_macro.h"
+#else
+    #include "../data_libs/data_io.h"
+#endif
+
 #include "../data_module/data_process.h"
 #include "../yet_another_decision_module/decision.h"
 
-int main()  // Изменено с void на int
-{
+
+#ifndef USE_MACRO_IO
+void input(double *data, int n);
+void output(double *data, int n);
+#endif
+
+int main() {
     double *data;
     int n;
 
-    // Ввод количества элементов
+
     printf("LOAD DATA...\n");
     if (scanf("%d", &n) != 1 || n <= 0) {
         printf("n/a");
-        return 1;  // Возвращаем код ошибки
+        return 1;
     }
 
-    // Выделение памяти
+
     data = (double*)malloc(n * sizeof(double));
     if (data == NULL) {
         printf("n/a");
-        return 1;  // Возвращаем код ошибки
+        return 1;
     }
 
     printf("LOAD DATA...\n");
+    
+#ifdef USE_MACRO_IO
+    INPUT_DOUBLE(data, n);
+#else
     input(data, n);
+#endif
 
     printf("RAW DATA:\n\t");
+    
+#ifdef USE_MACRO_IO
+    OUTPUT_DOUBLE(data, n);
+#else
     output(data, n);
+#endif
 
     printf("\nNORMALIZED DATA:\n\t");
     if (normalization(data, n)) {
+#ifdef USE_MACRO_IO
+        OUTPUT_DOUBLE(data, n);
+#else
         output(data, n);
+#endif
     } else {
         printf("ERROR");
     }
     
     printf("\nSORTED NORMALIZED DATA:\n\t");
-    // Временная заглушка для сортировки
-    // sort(data, n);
+#ifdef USE_MACRO_IO
+    OUTPUT_DOUBLE(data, n);
+#else
     output(data, n);
+#endif
     
     printf("\nFINAL DECISION:\n\t");
     if (make_decision(data, n)) {
@@ -48,8 +77,6 @@ int main()  // Изменено с void на int
         printf("NO");
     }
     
-    // Освобождение памяти
     free(data);
-    
-    return 0;  // Успешное завершение
+    return 0;
 }
